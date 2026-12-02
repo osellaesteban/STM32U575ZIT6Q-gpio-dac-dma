@@ -75,7 +75,7 @@ HAL_StatusTypeDef MX_GPIOQueue_Config(void)
   pNodeConfig.TriggerConfig.TriggerSelection = GPDMA1_TRIGGER_TIM2_TRGO;
   pNodeConfig.DataHandlingConfig.DataExchange = DMA_EXCHANGE_NONE;
   pNodeConfig.DataHandlingConfig.DataAlignment = DMA_DATA_RIGHTALIGN_ZEROPADDED;
-  pNodeConfig.SrcAddress = GPIOEVals;
+  pNodeConfig.SrcAddress = (uint32_t)DACVals;
   pNodeConfig.DstAddress = (uint32_t)&(GPIOE->ODR);
   pNodeConfig.DataSize = 16*4;
 
@@ -117,7 +117,7 @@ HAL_StatusTypeDef MX_DACQueue_Config(void)
   pNodeConfig.TriggerConfig.TriggerPolarity = DMA_TRIG_POLARITY_MASKED;
   pNodeConfig.DataHandlingConfig.DataExchange = DMA_EXCHANGE_NONE;
   pNodeConfig.DataHandlingConfig.DataAlignment = DMA_DATA_RIGHTALIGN_ZEROPADDED;
-  pNodeConfig.SrcAddress = DACVals;
+  pNodeConfig.SrcAddress = (uint32_t)DACVals;
   pNodeConfig.DstAddress = (uint32_t)&(DAC1->DOR1);
   pNodeConfig.DataSize = 16*4;
 
